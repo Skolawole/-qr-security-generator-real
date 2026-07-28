@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Item record — CampusTag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="punch"></span>CampusTag</a>
+    <nav class="nav-links">
+      <a href="register.html">Register an item</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="container" style="padding: 48px 0;">
+
+    <div id="loadingState" class="panel panel-narrow" style="text-align:center;">
+      <p><span class="loading-dot"></span> Looking up this item…</p>
+    </div>
+
+    <div id="notFoundState" class="panel panel-narrow empty-state" style="display:none;">
+      <h2>No record found</h2>
+      <p>This ID doesn't match any registered item. Double-check the code, or it may have been removed.</p>
+    </div>
+
+    <div id="itemState" class="panel panel-narrow item-detail" style="display:none;">
+      <div style="text-align:center; margin-bottom: 18px;" id="statusBadgeWrap"></div>
+      <h2 id="itemTitle" style="text-align:center;">—</h2>
+      <p style="text-align:center;" id="itemOwnerLine">—</p>
+
+      <div class="divider"></div>
+
+      <div class="detail-row"><span class="k">Colour</span><span class="v" id="dColor">—</span></div>
+      <div class="detail-row"><span class="k">Owner</span><span class="v" id="dOwner">—</span></div>
+      <div class="detail-row"><span class="k">Role</span><span class="v" id="dRole">—</span></div>
+      <div class="detail-row"><span class="k">Contact</span><span class="v" id="dContact">—</span></div>
+      <div class="detail-row"><span class="k">Registered</span><span class="v" id="dDate">—</span></div>
+
+      <div class="divider"></div>
+
+      <div id="foundSection">
+        <h3>Found this item?</h3>
+        <p>Reach out to the owner using the contact above, or let them know you found it.</p>
+        <button class="btn btn-green btn-block" id="reportFoundBtn">I found this item</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="ownerSection">
+        <h3>Owner actions</h3>
+        <p>Enter your 4-digit PIN to update this record.</p>
+        <div class="form-msg error" id="ownerError"></div>
+        <div class="field">
+          <input type="password" id="ownerPinInput" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="PIN" />
+        </div>
+        <div class="tag-actions">
+          <button class="btn btn-danger" id="markLostBtn">Mark as lost</button>
+          <button class="btn btn-primary" id="markSafeBtn">Mark as recovered</button>
+          <button class="btn btn-ghost" id="deleteBtn">Delete record</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">Final year project — QR-based asset registration &amp; recovery system.</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/item.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Register an item — CampusTag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="punch"></span>CampusTag</a>
+    <nav class="nav-links">
+      <a href="register.html">Register an item</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="container" style="padding: 48px 0;">
+
+    <!-- STEP 1: the form -->
+    <div class="panel panel-narrow" id="formPanel">
+      <h2>Register an item</h2>
+      <p>This creates a permanent tag for your device. Keep your PIN safe — you'll need it to update or remove this record later.</p>
+
+      <div class="form-msg error" id="formError"></div>
+
+      <form id="registerForm">
+        <div class="field">
+          <label for="ownerName">Full name</label>
+          <input type="text" id="ownerName" required />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ownerRole">You are a</label>
+            <select id="ownerRole" required>
+              <option value="Student">Student</option>
+              <option value="Lecturer">Lecturer</option>
+              <option value="Staff">Non-teaching staff</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ownerId">Matric / staff ID</label>
+            <input type="text" id="ownerId" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ownerContact">Contact (phone or email)</label>
+          <input type="text" id="ownerContact" placeholder="080… or you@example.com" required />
+          <span class="hint">Shown to whoever finds your item, so they can reach you.</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="itemType">Item type</label>
+            <select id="itemType" required>
+              <option value="Laptop">Laptop</option>
+              <option value="Phone">Phone</option>
+              <option value="Tablet">Tablet</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="itemBrand">Brand / model</label>
+            <input type="text" id="itemBrand" placeholder="e.g. HP Pavilion 15" required />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="itemColor">Colour</label>
+            <input type="text" id="itemColor" />
+          </div>
+          <div class="field">
+            <label for="itemSerial">Serial number</label>
+            <input type="text" id="itemSerial" class="mono" />
+            <span class="hint">Optional, kept private, not shown on the public tag.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ownerPin">Set a 4-digit PIN</label>
+          <input type="password" id="ownerPin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required />
+          <span class="hint">Needed later to mark this item lost, recovered, or to delete it.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Generate my tag</button>
+      </form>
+    </div>
+
+    <!-- STEP 2: the generated tag -->
+    <div class="panel panel-narrow" id="resultPanel" style="display:none;">
+      <h2 style="text-align:center;">Your tag is ready</h2>
+      <p style="text-align:center;">Download it, print it, and stick it on your item.</p>
+
+      <div class="tag-card" id="tagCard">
+        <div class="tag-eyebrow">CampusTag · Asset record</div>
+        <div class="tag-title" id="tagTitle">—</div>
+        <div class="tag-sub" id="tagSub">—</div>
+        <div class="qr-wrap"><div id="qrcode"></div></div>
+        <div class="tag-id">ID <span id="tagIdText" class="mono">—</span></div>
+      </div>
+
+      <div class="tag-actions">
+        <button class="btn btn-primary" id="downloadBtn">Download PNG</button>
+        <a href="index.html" class="btn btn-ghost">Done</a>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">Final year project — QR-based asset registration &amp; recovery system.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

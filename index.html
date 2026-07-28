@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CampusTag — QR Asset Recovery</title>
+<meta name="description" content="Register laptops, phones and tabs with a scannable tag so lost or stolen items find their way home." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="punch"></span>CampusTag</a>
+    <nav class="nav-links">
+      <a href="register.html">Register an item</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <h1>Every laptop, phone and tab gets a tag that finds its way home.</h1>
+      <p class="lede">Tag your devices with a unique QR code linked to your details. Anyone who finds it can scan, see who it belongs to, and get it back to you — no app required.</p>
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-primary">Register an item</a>
+        <a href="#lookup" class="btn btn-ghost">I have an item ID</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="steps">
+      <div class="step">
+        <span class="step-mark">01 · Register</span>
+        <h3>Add your item</h3>
+        <p>Enter your details and the item's description once. It only takes a minute.</p>
+      </div>
+      <div class="step">
+        <span class="step-mark">02 · Tag it</span>
+        <h3>Print &amp; attach</h3>
+        <p>Download your tag's QR code and stick it on the device, sleeve or case.</p>
+      </div>
+      <div class="step">
+        <span class="step-mark">03 · Recover</span>
+        <h3>Scan to return</h3>
+        <p>If it's lost or stolen, anyone who finds it can scan the tag and reach you directly.</p>
+      </div>
+    </div>
+
+    <div class="panel panel-narrow" id="lookup">
+      <h2>Look up an item</h2>
+      <p>Have an item ID from a printed tag? Check its record here.</p>
+      <form id="lookupForm">
+        <div class="field">
+          <label for="itemIdInput">Item ID</label>
+          <input type="text" id="itemIdInput" class="mono" placeholder="e.g. Xk29Lq8p" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">View item</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">Final year project — QR-based asset registration &amp; recovery system.</div>
+</footer>
+
+<script>
+  document.getElementById("lookupForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = document.getElementById("itemIdInput").value.trim();
+    if (id) window.location.href = `item.html?id=${encodeURIComponent(id)}`;
+  });
+</script>
+</body>
+</html>
